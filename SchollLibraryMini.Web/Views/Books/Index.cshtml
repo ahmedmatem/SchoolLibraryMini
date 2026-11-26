@@ -1,4 +1,5 @@
-﻿@model IEnumerable<SchoolLibraryMini.Data.Entities.Book>
+﻿@using SchollLibraryMini.Web.Models.Books
+@model BooksIndexViewModel
 @{
     ViewData["Title"] = "Книги";
 }
@@ -11,7 +12,7 @@
     Добави книга
 </a>
 
-@if (!Model.Any())
+@if (!Model.Books.Any())
 {
     <p>Все още няма добавени книги.</p>
 }
@@ -21,19 +22,19 @@ else
         <thead>
             <tr>
                 <th>Заглавие</th>
+                <th>Автори</th>
                 <th>ISBN</th>
                 <th>Година</th>
-                <th>Екземпляри</th>
             </tr>
         </thead>
         <tbody>
-            @foreach (var book in Model)
+            @foreach (var book in Model.Books)
             {
                 <tr>
                     <td>@book.Title</td>
+                    <td>@book.AuthorName</td>
                     <td>@book.ISBN</td>
                     <td>@book.PublicationYear</td>
-                    <td>@book.TotalCopies</td>
                 </tr>
             }
 

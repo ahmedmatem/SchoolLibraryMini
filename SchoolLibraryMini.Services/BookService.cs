@@ -2,6 +2,7 @@
 using SchoolLibraryMini.Data;
 using SchoolLibraryMini.Data.Entities;
 using SchoolLibraryMini.Services.Contracts;
+using SchoolLibraryMini.Services.DTOs.Books;
 
 namespace SchoolLibraryMini.Services
 {
@@ -43,10 +44,18 @@ namespace SchoolLibraryMini.Services
             await _db.SaveChangesAsync();
         }
 
-        public Task<List<Book>> GetAll()
+        public Task<List<BooksIndexDto>> GetAll()
         {
             return _db.Books
                     .OrderBy(b => b.Title)
+                    .Select(b => new BooksIndexDto()
+                    {
+                        BookId = b.BookId,
+                        Title = b.Title,
+                        ISBN = b.ISBN,
+                        AuthorName = b.Author.Name,
+                        PublicationYear = b.PublicationYear
+                    })
                     .ToListAsync();
         }
     }

@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using SchollLibraryMini.Web.Models.Books;
 using SchoolLibraryMini.Services.Contracts;
 
 namespace SchollLibraryMini.Web.Controllers
@@ -14,9 +15,12 @@ namespace SchollLibraryMini.Web.Controllers
 
         public async Task<IActionResult> Index()
         {
-            var books = await _bookService.GetAll();
+            var vm = new BooksIndexViewModel()
+            {
+                Books = await _bookService.GetAll()
+            };
 
-            return View(books);
+            return View(vm);
 
         }
 

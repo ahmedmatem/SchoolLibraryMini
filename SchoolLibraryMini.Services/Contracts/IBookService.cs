@@ -1,10 +1,10 @@
-﻿using SchoolLibraryMini.Data.Entities;
+﻿using SchoolLibraryMini.Services.DTOs.Books;
 
 namespace SchoolLibraryMini.Services.Contracts
 {
     public interface IBookService
     {
-        Task<List<Book>> GetAll();
+        Task<List<BooksIndexDto>> GetAll();
 
         Task Create(string title, string author);
     }

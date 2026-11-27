@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using SchollLibraryMini.Web.Models.Books;
 using SchoolLibraryMini.Services.Contracts;
+using SchoolLibraryMini.Services.DTOs.Books;
 
 namespace SchollLibraryMini.Web.Controllers
 {
@@ -26,13 +27,28 @@ namespace SchollLibraryMini.Web.Controllers
 
         public IActionResult Create()
         {
-            return View();
+            var vm = new BooksCreateViewModel();
+            return View(vm);
         }
 
         [HttpPost]
-        public async Task<IActionResult> Create(string title, string author)
+        public async Task<IActionResult> Create(BooksCreateViewModel model)
         {
-            await _bookService.Create(title, author);
+            if (!ModelState.IsValid)
+            {
+                return View(model);
+            }
+
+            var bookDto = new BooksCreateDto()
+            {
+                Title = model.Title,
+                AuthorName = model.AuthorName,
+                TotalCopies = model.TotalCopies,
+                PublicationYear = model.PublicationYear,
+                ISBN = model.ISBN
+            };
+
+            await _bookService.Create(bookDto);
 
             return RedirectToAction(nameof(Index));
         }

@@ -1,14 +1,48 @@
-﻿<form method="post" action="create">
-    <div class="form-group">
-        <label for="book_title">Заглавие на книга</label>
-        <input type="text" class="form-control" name="title" id="book_title" placeholder="въведете името на книгата тук">
-        <small class="form-text text-muted">Въведете заглавието само на кирилица</small>
+﻿@model SchollLibraryMini.Web.Models.Books.BooksCreateViewModel
+
+@{
+    ViewData["Title"] = "Добавяне на книга";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<form asp-controller="Books" asp-action="Create" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="Title" class="form-label"></label>
+        <input asp-for="Title" class="form-control" />
+        <span asp-validation-for="Title" class="text-danger"></span>
     </div>
 
-    <div class="form-group">
-        <label for="book_author">Автор на книга</label>
-        <input type="text" class="form-control" name="author" id="book_author">
+    <div class="mb-3">
+        <label asp-for="AuthorName" class="form-label"></label>
+        <input asp-for="AuthorName" class="form-control" />
+        <span asp-validation-for="AuthorName" class="text-danger"></span>
     </div>
 
-    <button type="submit" class="btn btn-primary my-3">Запази</button>
+    <div class="mb-3">
+        <label asp-for="ISBN" class="form-label"></label>
+        <input asp-for="ISBN" type="text" class="form-control" />
+        <span asp-validation-for="ISBN" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="PublicationYear" class="form-label"></label>
+        <input asp-for="PublicationYear" class="form-control" />
+        <span asp-validation-for="PublicationYear" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="TotalCopies" class="form-label"></label>
+        <input asp-for="TotalCopies" class="form-control" />
+        <span asp-validation-for="TotalCopies" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Добави книга</button>
+    <a asp-action="Index" class="btn btn-secondary">Към списъка</a>
 </form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

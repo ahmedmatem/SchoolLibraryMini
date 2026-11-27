@@ -6,6 +6,6 @@ namespace SchoolLibraryMini.Services.Contracts
     {
         Task<List<BooksIndexDto>> GetAll();
 
-        Task Create(string title, string author);
+        Task Create(BooksCreateDto bookDto);
     }
 }

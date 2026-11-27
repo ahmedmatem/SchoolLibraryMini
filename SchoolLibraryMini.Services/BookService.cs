@@ -15,16 +15,17 @@ namespace SchoolLibraryMini.Services
             _db = context;
         }
 
-        public async Task Create(string title, string author)
+        public async Task Create(BooksCreateDto dto)
         {
-            var _author = await _db.Authors.FirstOrDefaultAsync(a => a.Name == author);
+            var _author = await _db.Authors
+                .FirstOrDefaultAsync(a => a.Name == dto.AuthorName);
 
             if (_author is null)
             {
                 _author = new Author
                 {
                     AuthorId = Guid.NewGuid(),
-                    Name = author
+                    Name = dto.AuthorName
                 };
                 _db.Authors.Add(_author);
             }
@@ -32,10 +33,10 @@ namespace SchoolLibraryMini.Services
             var book = new Book
             {
                 BookId = Guid.NewGuid(),
-                Title = title,
-                ISBN = Guid.NewGuid().ToString()[..13],
-                PublicationYear = 2026,
-                TotalCopies = 10,
+                Title = dto.Title,
+                ISBN = dto.ISBN,
+                PublicationYear = dto.PublicationYear,
+                TotalCopies = dto.TotalCopies,
                 AuthorId = _author.AuthorId,
                 Author = _author
             };

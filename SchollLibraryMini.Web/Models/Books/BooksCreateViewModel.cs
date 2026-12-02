@@ -1,4 +1,5 @@
-﻿using SchoolLibraryMini.Data.Entities;
+﻿using SchollLibraryMini.Web.Validation.BookValidations;
+using SchoolLibraryMini.Data.Entities;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
@@ -21,7 +22,8 @@ namespace SchollLibraryMini.Web.Models.Books
 
         [Required(ErrorMessage = "{0} е задължително поле")]
         [DisplayName("Година на издаване")]
-        [Range(1900, int.MaxValue, ErrorMessage = "{0} трябва да е ноне {1}г.")]
+        //[Range(1900, int.MaxValue, ErrorMessage = "{0} трябва да е ноне {1}г.")]
+        [PublicationYear(1900)]
         public int PublicationYear { get; set; }
 
         [Required(ErrorMessage = "{0} е задължително поле")]

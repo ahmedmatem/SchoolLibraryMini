@@ -59,5 +59,10 @@ namespace SchoolLibraryMini.Services
                     })
                     .ToListAsync();
         }
+
+        public Task<bool> IsbnExists(string isbn)
+        {
+            return _db.Books.AnyAsync(b => b.ISBN == isbn);
+        }
     }
 }

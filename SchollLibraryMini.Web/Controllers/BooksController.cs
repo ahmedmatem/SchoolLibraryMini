@@ -39,6 +39,14 @@ namespace SchollLibraryMini.Web.Controllers
                 return View(model);
             }
 
+            if (await _bookService.IsbnExists(model.ISBN))
+            {
+                ModelState.AddModelError(
+                    string.Empty, 
+                    "Книгата с това ISBN вече съществува.");
+                return View(model);
+            }
+
             var bookDto = new BooksCreateDto()
             {
                 Title = model.Title,

@@ -20,6 +20,8 @@ namespace SchollLibraryMini.Web
             // Register the BookService
             builder.Services.AddScoped<IBookService, BookService>();
 
+            builder.Services.AddAutoMapper(cfg => { }, typeof(Program));
+
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.

@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using AutoMapper;
+using Microsoft.AspNetCore.Mvc;
 using SchollLibraryMini.Web.Models.Books;
 using SchoolLibraryMini.Services.Contracts;
 using SchoolLibraryMini.Services.DTOs.Books;
@@ -8,10 +9,12 @@ namespace SchollLibraryMini.Web.Controllers
     public class BooksController : Controller
     {
         private readonly IBookService _bookService;
+        private readonly IMapper _mapper;
 
-        public BooksController(IBookService bookService)
+        public BooksController(IBookService bookService, IMapper mapper)
         {
             _bookService = bookService;
+            _mapper = mapper;
         }
 
         public async Task<IActionResult> Index()
@@ -47,14 +50,16 @@ namespace SchollLibraryMini.Web.Controllers
                 return View(model);
             }
 
-            var bookDto = new BooksCreateDto()
-            {
-                Title = model.Title,
-                AuthorName = model.AuthorName,
-                TotalCopies = model.TotalCopies,
-                PublicationYear = model.PublicationYear,
-                ISBN = model.ISBN
-            };
+            // Replace next code with AutoMapper mapping
+            //var bookDto = new BooksCreateDto()
+            //{
+            //    Title = model.Title,
+            //    AuthorName = model.AuthorName,
+            //    TotalCopies = model.TotalCopies,
+            //    PublicationYear = model.PublicationYear,
+            //    ISBN = model.ISBN
+            //};
+            var bookDto = _mapper.Map<BooksCreateDto>(model);
 
             await _bookService.Create(bookDto);
 

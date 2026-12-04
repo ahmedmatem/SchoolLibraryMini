@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using SchoolLibraryMini.Data;
 using SchoolLibraryMini.Services;
@@ -15,7 +16,10 @@ namespace SchollLibraryMini.Web
                 options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
             // Add services to the container.
-            builder.Services.AddControllersWithViews();
+            builder.Services.AddControllersWithViews(opt =>
+            {
+                opt.Filters.Add(new AutoValidateAntiforgeryTokenAttribute());
+            });
 
             // Register the BookService
             builder.Services.AddScoped<IBookService, BookService>();

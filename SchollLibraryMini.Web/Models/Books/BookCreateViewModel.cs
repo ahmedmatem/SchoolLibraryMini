@@ -6,7 +6,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace SchollLibraryMini.Web.Models.Books
 {
-    public class BooksCreateViewModel
+    public class BookCreateViewModel
     {
         [Required(ErrorMessage = "{0} е задължително поле")]
         [Display(Name = "Заглавие")]

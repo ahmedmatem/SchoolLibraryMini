@@ -1,6 +1,6 @@
 ﻿namespace SchoolLibraryMini.Services.DTOs.Books
 {
-    public class BooksIndexDto
+    public class BookIndexDto
     {
         public Guid BookId { get; set; }
         public string Title { get; set; } = string.Empty;

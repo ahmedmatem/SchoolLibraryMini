@@ -1,6 +1,6 @@
 ﻿namespace SchoolLibraryMini.Services.DTOs.Books
 {
-    public class BooksEditDto
+    public class BookEditDto
     {
         public string Title { get; set; } = string.Empty;
 

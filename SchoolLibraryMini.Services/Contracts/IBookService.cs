@@ -4,10 +4,14 @@ namespace SchoolLibraryMini.Services.Contracts
 {
     public interface IBookService
     {
-        Task<List<BooksIndexDto>> GetAll();
+        Task<List<BookIndexDto>> GetAllAsync();
 
-        Task Create(BooksCreateDto bookDto);
+        Task CreateAsync(BookCreateDto book);
 
-        Task<bool> IsbnExists(string isbn);
+        Task<bool> IsbnExistsAsync(string isbn);
+
+        Task<bool> UpdateAsync(Guid id, BookEditDto book);
+
+        Task<BookEditDto?> GetByIdAsync(Guid id);
     }
 }

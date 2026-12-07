@@ -20,9 +20,9 @@ namespace SchollLibraryMini.Web.Controllers
         [HttpGet]
         public async Task<IActionResult> Index()
         {
-            var vm = new BooksIndexViewModel()
+            var vm = new BookIndexViewModel()
             {
-                Books = await _bookService.GetAll()
+                Books = await _bookService.GetAllAsync()
             };
 
             return View(vm);
@@ -32,19 +32,19 @@ namespace SchollLibraryMini.Web.Controllers
         [HttpGet]
         public IActionResult Create()
         {
-            var vm = new BooksCreateViewModel();
+            var vm = new BookCreateViewModel();
             return View(vm);
         }
 
         [HttpPost]
-        public async Task<IActionResult> Create(BooksCreateViewModel model)
+        public async Task<IActionResult> Create(BookCreateViewModel model)
         {
             if (!ModelState.IsValid)
             {
                 return View(model);
             }
 
-            if (await _bookService.IsbnExists(model.ISBN))
+            if (await _bookService.IsbnExistsAsync(model.ISBN))
             {
                 ModelState.AddModelError(
                     string.Empty, 
@@ -61,9 +61,35 @@ namespace SchollLibraryMini.Web.Controllers
             //    PublicationYear = model.PublicationYear,
             //    ISBN = model.ISBN
             //};
-            var bookDto = _mapper.Map<BooksCreateDto>(model);
+            var bookDto = _mapper.Map<BookCreateDto>(model);
 
-            await _bookService.Create(bookDto);
+            await _bookService.CreateAsync(bookDto);
+
+            return RedirectToAction(nameof(Index));
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> Edit(Guid id)
+        {
+            var book = await _bookService.GetByIdAsync(id);
+            var vm = _mapper.Map<BookEditViewModel>(book);
+
+            return View(vm);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Edit(Guid id, BookEditViewModel model)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View(model);
+            }
+
+            var bookDto = _mapper.Map<BookEditDto>(model);
+            if(!await _bookService.UpdateAsync(id, bookDto))
+            {
+                return View(model);
+            }
 
             return RedirectToAction(nameof(Index));
         }

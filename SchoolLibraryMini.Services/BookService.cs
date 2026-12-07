@@ -15,7 +15,7 @@ namespace SchoolLibraryMini.Services
             _db = context;
         }
 
-        public async Task Create(BooksCreateDto dto)
+        public async Task CreateAsync(BookCreateDto dto)
         {
             var _author = await _db.Authors
                 .FirstOrDefaultAsync(a => a.Name == dto.AuthorName);
@@ -30,7 +30,7 @@ namespace SchoolLibraryMini.Services
                 _db.Authors.Add(_author);
             }
 
-            var book = new Book
+            var book = new Data.Entities.Book
             {
                 BookId = Guid.NewGuid(),
                 Title = dto.Title,
@@ -45,11 +45,11 @@ namespace SchoolLibraryMini.Services
             await _db.SaveChangesAsync();
         }
 
-        public Task<List<BooksIndexDto>> GetAll()
+        public Task<List<BookIndexDto>> GetAllAsync()
         {
             return _db.Books
                     .OrderBy(b => b.Title)
-                    .Select(b => new BooksIndexDto()
+                    .Select(b => new BookIndexDto()
                     {
                         BookId = b.BookId,
                         Title = b.Title,
@@ -60,9 +60,66 @@ namespace SchoolLibraryMini.Services
                     .ToListAsync();
         }
 
-        public Task<bool> IsbnExists(string isbn)
+        public Task<BookEditDto?> GetByIdAsync(Guid id)
+        {
+            return _db.Books
+                .Where(b => b.BookId == id)
+                .Select(b => new BookEditDto()
+                {
+                    Title = b.Title,
+                    AuthorName = b.Author.Name,
+                    ISBN = b.ISBN,
+                    PublicationYear = b.PublicationYear,
+                    TotalCopies = b.TotalCopies
+                })
+                .FirstOrDefaultAsync();
+        }
+
+        public Task<bool> IsbnExistsAsync(string isbn)
         {
             return _db.Books.AnyAsync(b => b.ISBN == isbn);
+        }
+
+        public Task UpdateAsync(Guid id, Book book)
+        {
+            var bookToUpdate = _db.Books
+                .FirstOrDefault(b => b.BookId == book.BookId);
+
+            if(bookToUpdate is null)
+            {
+                throw new ArgumentException("Книгата не е намерена");
+            }
+
+            bookToUpdate.Title = book.Title;
+            bookToUpdate.ISBN = book.ISBN;
+            bookToUpdate.PublicationYear = book.PublicationYear;
+            bookToUpdate.TotalCopies = book.TotalCopies;
+
+            return _db.SaveChangesAsync();
+        }
+
+        public async Task<bool> UpdateAsync(Guid id, BookEditDto book)
+        {
+            var bookToUpdate = _db.Books
+                .FirstOrDefault(b => b.BookId == id);
+            if(bookToUpdate is null)
+            {
+                return false;
+            }
+
+            if(book.ISBN != bookToUpdate.ISBN && 
+                await IsbnExistsAsync(book.ISBN))
+            {
+                return false;
+            }
+
+            bookToUpdate.Title = book.Title;
+            bookToUpdate.ISBN = book.ISBN;
+            bookToUpdate.PublicationYear = book.PublicationYear;
+            bookToUpdate.TotalCopies = book.TotalCopies;
+
+            await _db.SaveChangesAsync();
+            return true;
         }
     }
 }

@@ -13,5 +13,7 @@ namespace SchoolLibraryMini.Services.Contracts
         Task<bool> UpdateAsync(Guid id, BookEditDto book);
 
         Task<BookEditDto?> GetByIdAsync(Guid id);
+
+        Task<bool> DeleteAsync(Guid id);
     }
 }

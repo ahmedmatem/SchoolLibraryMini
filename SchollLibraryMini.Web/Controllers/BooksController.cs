@@ -93,5 +93,12 @@ namespace SchollLibraryMini.Web.Controllers
 
             return RedirectToAction(nameof(Index));
         }
+
+        [HttpGet]
+        public async Task<IActionResult> Delete(Guid id)
+        {
+            await _bookService.DeleteAsync(id);
+            return RedirectToAction(nameof(Index));
+        }
     }
 }

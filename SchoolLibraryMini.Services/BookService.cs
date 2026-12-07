@@ -45,6 +45,20 @@ namespace SchoolLibraryMini.Services
             await _db.SaveChangesAsync();
         }
 
+        public async Task<bool> DeleteAsync(Guid id)
+        {
+            var bookToDelete = await _db.Books
+                .FirstOrDefaultAsync(b => b.BookId == id);
+            if (bookToDelete is null)
+            {
+                return false;
+            }
+
+            _db.Books.Remove(bookToDelete);
+            await _db.SaveChangesAsync();
+            return true;
+        }
+
         public Task<List<BookIndexDto>> GetAllAsync()
         {
             return _db.Books

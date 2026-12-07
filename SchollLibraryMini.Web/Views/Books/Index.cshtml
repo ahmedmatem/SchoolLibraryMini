@@ -44,9 +44,9 @@ else
                             <i class="fa-regular fa-pen-to-square"></i>
                         </a>
                         <a asp-controller="Books"
-                           asp-action="Edit"
+                           asp-action="Delete"
                            asp-route-id="@book.BookId"
-                           class="btn btn-sm btn-outline-danger">
+                           class="btn btn-sm btn-outline-danger del">
                             <i class="fa-solid fa-xmark"></i>
                         </a>
                     </td>
@@ -58,6 +58,16 @@ else
 }
 
 @section Scripts {
-<script src="https://kit.fontawesome.com/fe08fc085d.js" crossorigin="anonymous"></script>
+    <script src="https://kit.fontawesome.com/fe08fc085d.js" crossorigin="anonymous"></script>
+    <script>
+        const delButton = document.querySelector('.del');
+        delButton.addEventListener('click', (event) => {
+            event.preventDefault();
+            if(confirm(`Сигурни ли сте, че искате да изтриете книга?`)){
+                const href = delButton.href;
+                window.location.href = href;
+            }
+        });
+    </script>
 }
 

@@ -17,6 +17,7 @@ namespace SchollLibraryMini.Web.Controllers
             _mapper = mapper;
         }
 
+        [HttpGet]
         public async Task<IActionResult> Index()
         {
             var vm = new BooksIndexViewModel()
@@ -28,6 +29,7 @@ namespace SchollLibraryMini.Web.Controllers
 
         }
 
+        [HttpGet]
         public IActionResult Create()
         {
             var vm = new BooksCreateViewModel();

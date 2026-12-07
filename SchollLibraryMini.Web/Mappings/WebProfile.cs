@@ -8,7 +8,10 @@ namespace SchollLibraryMini.Web.Mappings
     {
         public WebProfile()
         {
-            CreateMap<BooksCreateDto, BooksCreateViewModel>()
+            CreateMap<BookCreateDto, BookCreateViewModel>()
+                .ReverseMap();
+            CreateMap<BookEditDto, BookEditViewModel>()
+                .ForMember(dest => dest.AuthorName, opt => opt.MapFrom(src => src.AuthorName))
                 .ReverseMap();
         }
     }

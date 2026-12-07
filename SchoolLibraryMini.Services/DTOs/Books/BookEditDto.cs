@@ -1,9 +1,6 @@
-﻿using System.ComponentModel;
-using System.ComponentModel.DataAnnotations;
-
-namespace SchoolLibraryMini.Services.DTOs.Books
+﻿namespace SchoolLibraryMini.Services.DTOs.Books
 {
-    public class BooksCreateDto
+    public class BookEditDto
     {
         public string Title { get; set; } = string.Empty;
 

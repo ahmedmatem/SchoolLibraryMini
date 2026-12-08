@@ -3,6 +3,8 @@ using Microsoft.EntityFrameworkCore;
 using SchoolLibraryMini.Data;
 using SchoolLibraryMini.Services;
 using SchoolLibraryMini.Services.Contracts;
+using Microsoft.AspNetCore.Identity;
+using SchollLibraryMini.Web.Data;
 
 namespace SchollLibraryMini.Web
 {
@@ -14,6 +16,8 @@ namespace SchollLibraryMini.Web
 
             builder.Services.AddDbContext<LibraryDbContext>(options =>
                 options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+            builder.Services.AddDefaultIdentity<ApplicationUser>(options => options.SignIn.RequireConfirmedAccount = true).AddEntityFrameworkStores<LibraryDbContext>();
 
             // Add services to the container.
             builder.Services.AddControllersWithViews(opt =>

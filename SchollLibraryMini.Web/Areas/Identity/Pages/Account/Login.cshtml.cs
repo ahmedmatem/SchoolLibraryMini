@@ -14,7 +14,7 @@ using Microsoft.AspNetCore.Identity.UI.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.Extensions.Logging;
-using SchollLibraryMini.Web.Data;
+using SchoolLibraryMini.Data.Entities;
 
 namespace SchollLibraryMini.Web.Areas.Identity.Pages.Account;
 

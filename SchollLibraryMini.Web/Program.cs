@@ -4,7 +4,7 @@ using SchoolLibraryMini.Data;
 using SchoolLibraryMini.Services;
 using SchoolLibraryMini.Services.Contracts;
 using Microsoft.AspNetCore.Identity;
-using SchollLibraryMini.Web.Data;
+using SchoolLibraryMini.Data.Entities;
 
 namespace SchollLibraryMini.Web
 {

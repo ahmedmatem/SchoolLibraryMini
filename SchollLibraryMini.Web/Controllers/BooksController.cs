@@ -1,4 +1,5 @@
 ﻿using AutoMapper;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using SchollLibraryMini.Web.Models.Books;
 using SchoolLibraryMini.Services.Contracts;
@@ -6,6 +7,7 @@ using SchoolLibraryMini.Services.DTOs.Books;
 
 namespace SchollLibraryMini.Web.Controllers
 {
+    [Authorize(Roles = "Librarian")]
     public class BooksController : Controller
     {
         private readonly IBookService _bookService;
@@ -18,6 +20,7 @@ namespace SchollLibraryMini.Web.Controllers
         }
 
         [HttpGet]
+        [AllowAnonymous]
         public async Task<IActionResult> Index()
         {
             var vm = new BookIndexViewModel()
@@ -29,6 +32,7 @@ namespace SchollLibraryMini.Web.Controllers
 
         }
 
+       
         [HttpGet]
         public IActionResult Create()
         {
@@ -69,6 +73,7 @@ namespace SchollLibraryMini.Web.Controllers
         }
 
         [HttpGet]
+        [Authorize(Roles = "Librarian")]
         public async Task<IActionResult> Edit(Guid id)
         {
             var book = await _bookService.GetByIdAsync(id);

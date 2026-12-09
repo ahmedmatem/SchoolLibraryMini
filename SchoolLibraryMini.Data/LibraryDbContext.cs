@@ -4,7 +4,7 @@ using SchoolLibraryMini.Data.Entities;
 
 namespace SchoolLibraryMini.Data
 {
-    public class LibraryDbContext : IdentityDbContext
+    public class LibraryDbContext : IdentityDbContext<ApplicationUser>
     {
         public LibraryDbContext(DbContextOptions options) : base(options)
         {

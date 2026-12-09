@@ -10,14 +10,22 @@ namespace SchollLibraryMini.Web
 {
     public class Program
     {
-        public static void Main(string[] args)
+        public static async Task Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
 
             builder.Services.AddDbContext<LibraryDbContext>(options =>
                 options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
-            builder.Services.AddDefaultIdentity<ApplicationUser>(options => options.SignIn.RequireConfirmedAccount = true).AddEntityFrameworkStores<LibraryDbContext>();
+            builder.Services.AddDefaultIdentity<ApplicationUser>(options =>
+            {
+                options.SignIn.RequireConfirmedAccount = false;
+                options.Password.RequireNonAlphanumeric = false;
+                options.Password.RequireUppercase = false;
+                options.Password.RequiredUniqueChars = 0;
+            })
+                .AddRoles<IdentityRole>()
+                .AddEntityFrameworkStores<LibraryDbContext>();
 
             // Add services to the container.
             builder.Services.AddControllersWithViews(opt =>
@@ -29,8 +37,32 @@ namespace SchollLibraryMini.Web
             builder.Services.AddScoped<IBookService, BookService>();
 
             builder.Services.AddAutoMapper(cfg => { }, typeof(Program));
-
+            builder.Services.AddRazorPages();
             var app = builder.Build();
+
+            using (var scope = app.Services.CreateScope())
+            {
+                var roleManager = scope.ServiceProvider
+                    .GetRequiredService<RoleManager<IdentityRole>>();
+
+                string[] roles = { "Reader", "Librarian" };
+
+                foreach (var roleName in roles)
+                {
+                    if (!await roleManager.RoleExistsAsync(roleName))
+                    {
+                        var result = await roleManager.CreateAsync(
+                            new IdentityRole(roleName));
+
+                        if (!result.Succeeded)
+                        {
+                            throw new InvalidOperationException(
+                                string.Join("; ",
+                                    result.Errors.Select(e => e.Description)));
+                        }
+                    }
+                }
+            }
 
             // Configure the HTTP request pipeline.
             if (!app.Environment.IsDevelopment())
@@ -53,8 +85,10 @@ namespace SchollLibraryMini.Web
 
             app.UseRouting();
 
+            app.UseAuthentication();
             app.UseAuthorization();
 
+            app.MapRazorPages();
             app.MapControllerRoute(
                 name: "default",
                 pattern: "{controller=Home}/{action=Index}/{id?}");

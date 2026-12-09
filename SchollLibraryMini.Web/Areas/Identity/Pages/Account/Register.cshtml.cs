@@ -97,6 +97,10 @@ public class RegisterModel : PageModel
         [Display(Name = "Confirm password")]
         [Compare("Password", ErrorMessage = "The password and confirmation password do not match.")]
         public string? ConfirmPassword { get; set; }
+
+        [Required]
+        [Display(Name = "Трите имена")]
+        public string? FullName { get; set; }
     }
 
 

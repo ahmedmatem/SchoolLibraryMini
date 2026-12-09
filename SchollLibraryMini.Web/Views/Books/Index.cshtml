@@ -25,7 +25,13 @@ else
                 <th>Автори</th>
                 <th>ISBN</th>
                 <th>Година</th>
-                <th>Действия</th>
+                @{
+                    if (User.IsInRole("Librarian"))
+                    {
+                        <th>Действия</th>
+                    }
+                }
+                }
             </tr>
         </thead>
         <tbody>
@@ -36,20 +42,26 @@ else
                     <td>@book.AuthorName</td>
                     <td>@book.ISBN</td>
                     <td>@book.PublicationYear</td>
-                    <td>
-                        <a asp-controller="Books"
-                           asp-action="Edit"
-                           asp-route-id="@book.BookId"
-                           class="btn btn-sm btn-outline-primary">
-                            <i class="fa-regular fa-pen-to-square"></i>
-                        </a>
-                        <a asp-controller="Books"
-                           asp-action="Delete"
-                           asp-route-id="@book.BookId"
-                           class="btn btn-sm btn-outline-danger del">
-                            <i class="fa-solid fa-xmark"></i>
-                        </a>
-                    </td>
+            @{
+                        if (User.IsInRole("Librarian"))
+                        {
+                            <td>
+                                <a asp-controller="Books"
+                                   asp-action="Edit"
+                                   asp-route-id="@book.BookId"
+                                   class="btn btn-sm btn-outline-primary">
+                                    <i class="fa-regular fa-pen-to-square"></i>
+                                </a>
+                                <a asp-controller="Books"
+                                   asp-action="Delete"
+                                   asp-route-id="@book.BookId"
+                                   class="btn btn-sm btn-outline-danger del">
+                                    <i class="fa-solid fa-xmark"></i>
+                                </a>
+                            </td>
+                        }
+                    }
+                    
                 </tr>
             }
 
